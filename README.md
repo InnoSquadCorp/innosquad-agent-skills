@@ -11,9 +11,13 @@ InnoSquad Swift 라이브러리 6개의 스킬을 Codex·Claude Code 플러그�
 | [innodi](skills/innodi/SKILL.md) | 7.0.x | 7.0.0 |
 | [innonetwork](skills/innonetwork/SKILL.md) | 6.1.x | 6.1.0 |
 | [innoflow](skills/innoflow/SKILL.md) | 6.0.x | Published 6.0.2 (`1176de1`) |
-| [innorouter](skills/innorouter/SKILL.md) | 7.1.x | Published 7.1.0 (`27f39be`) |
+| [innorouter](skills/innorouter/SKILL.md) | 7.1.x (v1.0.0: 7.0.x) | Published 7.1.0 (`27f39be`) |
 | [innonetwork-protobuf](skills/innonetwork-protobuf/SKILL.md) | 6.1.x | Reissued 6.1.1 (`ba6ab8d`) + exact Core 6.1.1; historical fixture retained |
 | [innonetwork-stream](skills/innonetwork-stream/SKILL.md) | 6.1.x | Published 6.1.1 (`2af03b2`) + exact Core 6.1.1 |
+
+표는 main 기준입니다. 게시된 v1.0.0의 Router 스킬은 7.0.x(`>=7.0.0 <7.1.0`)를
+지원하며, 7.1.x 스킬은 아직 릴리스에 포함되지 않았습니다.
+[Router 7.1.x 갱신 기록](docs/router-7.1.x-refresh-2026-12-16.md)을 참조하세요.
 
 지원 범위는 해당 패치 라인 전체입니다. 예를 들어 6.1.x는 `>=6.1.0 <6.2.0`이며
 프리릴리스와 6.2 이상은 포함하지 않습니다. 모든 패치를 테스트했다는 뜻은 아닙니다.
