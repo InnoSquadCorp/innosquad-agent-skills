@@ -27,8 +27,9 @@ pins and release-tag guards from its canonical source. Support ranges are unchan
 Source tests and maintainer documentation remain outside the distributed skill.
 See the [latest Flow/Router follow-up](flow-router-followup-2026-10-10.md) and
 [earlier refresh report](release-refresh-2026-10-10.md). All six source pins are
-`merged` or `released`; Router now records released source provenance separately
-from its retained 7.0.0 baseline and previous merged source. See the
+`merged` or `released`. Router now records merged source PR #105 with its exact
+7.1.0 baseline, and its released 7.0.1 source as `previous_source`. See the
+[Router 7.1.x refresh](router-7.1.x-refresh-2026-12-16.md) and the earlier
 [Router 7.0.1 refresh](router-7.0.1-refresh-2026-10-16.md). `--require-merged`
 checks those recorded states and exact trees. The Protobuf helper fix is merged but not in
 the recorded 6.1.1 release, so its source status is `merged`, not `released`.

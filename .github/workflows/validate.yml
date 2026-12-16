@@ -37,7 +37,7 @@ jobs:
           retention-days: 14
   consumers:
     name: Swift consumer (${{ matrix.label }})
-    # Preserve all six baseline cases and add the isolated Router patch case.
+    # Run the six library-owned baseline consumers.
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
     # This hosted image runs macOS 27; no fallback to macos-latest or a user's Mac.
     runs-on: xcode-27
@@ -52,7 +52,6 @@ jobs:
           - {skill: innonetwork, label: innonetwork, verification: baseline}
           - {skill: innonetwork-protobuf, label: innonetwork-protobuf, verification: baseline}
           - {skill: innonetwork-stream, label: innonetwork-stream, verification: baseline}
-          - {skill: innorouter, label: innorouter-7.0.1, verification: router-7.0.1}
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
     steps:

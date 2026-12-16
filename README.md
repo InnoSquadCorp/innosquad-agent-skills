@@ -11,9 +11,13 @@ InnoSquad Swift 라이브러리 6개의 스킬을 Codex·Claude Code 플러그�
 | [innodi](skills/innodi/SKILL.md) | 7.0.x | 7.0.0 |
 | [innonetwork](skills/innonetwork/SKILL.md) | 6.1.x | 6.1.0 |
 | [innoflow](skills/innoflow/SKILL.md) | 6.0.x | Published 6.0.2 (`1176de1`) |
-| [innorouter](skills/innorouter/SKILL.md) | 7.0.x | Upstream 7.0.0 (`33b0da7`) baseline + isolated central 7.0.1 (`482587b`) verification |
+| [innorouter](skills/innorouter/SKILL.md) | 7.1.x (v1.0.0: 7.0.x) | Published 7.1.0 (`27f39be`) |
 | [innonetwork-protobuf](skills/innonetwork-protobuf/SKILL.md) | 6.1.x | Reissued 6.1.1 (`ba6ab8d`) + exact Core 6.1.1; historical fixture retained |
 | [innonetwork-stream](skills/innonetwork-stream/SKILL.md) | 6.1.x | Published 6.1.1 (`2af03b2`) + exact Core 6.1.1 |
+
+표는 main 기준입니다. 게시된 v1.0.0의 Router 스킬은 7.0.x(`>=7.0.0 <7.1.0`)를
+지원하며, 7.1.x 스킬은 아직 릴리스에 포함되지 않았습니다.
+[Router 7.1.x 갱신 기록](docs/router-7.1.x-refresh-2026-12-16.md)을 참조하세요.
 
 지원 범위는 해당 패치 라인 전체입니다. 예를 들어 6.1.x는 `>=6.1.0 <6.2.0`이며
 프리릴리스와 6.2 이상은 포함하지 않습니다. 모든 패치를 테스트했다는 뜻은 아닙니다.
@@ -92,8 +96,9 @@ python3 -B scripts/build_release.py --candidate --output artifacts/1.0.0-candida
 PR의 [Swift 소비자 CI](docs/consumer-ci.md)는 명시한 Xcode 27.0·Swift 6.4·macOS 27
 러너에서 스킬 6개의 의존성 해결·빌드·테스트를 각각 실행합니다. 실제 의존성 커밋과
 성공·실패 로그를 보존하며, 호스트의 스킬 선택·생성 평가와는 별도입니다.
-기존 6개 케이스에 [Router 7.0.1 격리 검증](docs/router-7.0.1-refresh-2026-10-16.md)을
-추가하며, 라이브러리 원본의 7.0.0 예제는 그대로 유지합니다.
+Router는 원본 예제가 정식 7.1.0을 직접 고정하므로, 1.0.0에 있던
+[Router 7.0.1 격리 검증](docs/router-7.0.1-refresh-2026-10-16.md)은
+[7.1.x 갱신](docs/router-7.1.x-refresh-2026-12-16.md)에서 종료했습니다.
 
 ## License
 

@@ -53,31 +53,31 @@
       "repository": "https://github.com/InnoSquadCorp/InnoRouter.git",
       "path": "skills/innorouter",
       "library": {
-        "version": "7.0.0",
-        "revision": "33b0da7639105cfa8e6f5acffa3badb91b5e0254",
+        "version": "7.1.0",
+        "revision": "27f39be5502b7db49da5db1ff147f4f2202ef98b",
         "baseline_kind": "verified_release_tag",
         "support_status": "stable_line",
-        "supported_release_line": "7.0.x",
-        "supported_range": ">=7.0.0 <7.1.0",
+        "supported_release_line": "7.1.x",
+        "supported_range": ">=7.1.0 <7.2.0",
         "include_prereleases": false
       },
       "previous_source": {
-        "revision": "333ba033987a368ebbcbc91ab50ee5721699830e",
-        "git_tree": "4bb00f546e42d88f2e57cc3ec920cddce9ea7113",
-        "source_status": "merged",
-        "pull_request": "https://github.com/InnoSquadCorp/InnoRouter/pull/70",
-        "merged_at": "2026-10-10T19:17:32Z"
-      },
-      "revision": "482587bcac8347857fd521ff38f169c010f48b83",
-      "git_tree": "645baccc66df3d8e7989787e875f7063939b6444",
-      "source_status": "released",
-      "source_release": {
-        "tag": "7.0.1",
         "revision": "482587bcac8347857fd521ff38f169c010f48b83",
-        "url": "https://github.com/InnoSquadCorp/InnoRouter/releases/tag/7.0.1",
-        "published_at": "2026-10-16T05:10:20Z",
-        "tag_kind": "lightweight"
-      }
+        "git_tree": "645baccc66df3d8e7989787e875f7063939b6444",
+        "source_status": "released",
+        "source_release": {
+          "tag": "7.0.1",
+          "revision": "482587bcac8347857fd521ff38f169c010f48b83",
+          "url": "https://github.com/InnoSquadCorp/InnoRouter/releases/tag/7.0.1",
+          "published_at": "2026-10-16T05:10:20Z",
+          "tag_kind": "lightweight"
+        }
+      },
+      "revision": "8b9e961cf9d68f7d0cc56e2f6aca52a5d812506c",
+      "git_tree": "d404301d8124775710cfd7450d2b336647e02016",
+      "source_status": "merged",
+      "pull_request": "https://github.com/InnoSquadCorp/InnoRouter/pull/105",
+      "merged_at": "2026-12-15T06:57:17Z"
     },
     "innonetwork-protobuf": {
       "repository": "https://github.com/InnoSquadCorp/InnoNetwork-Protobuf.git",

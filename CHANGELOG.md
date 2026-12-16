@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Sync the Router skill from merged InnoRouter PR #105 at `8b9e961` (tree `d404301`): stable 7.1.x support with an exact published 7.1.0 consumer fixture. Record the released 7.0.1 source as `previous_source`.
+- Retire the central Router 7.0.1 consumer case. The bundled fixture now pins published 7.1.0, so the six baseline jobs cover every bundled skill.
+- Describe Router as 7.1.x in the portable, Codex, Claude and Claude marketplace manifests.
+- Installed-host evaluations were not rerun for the changed Router guidance; see the [refresh report](docs/router-7.1.x-refresh-2026-12-16.md).
+
 ## 1.0.0 — 2026-10-16
 
 First stable release of the six library-owned Inno skills. The annotated
