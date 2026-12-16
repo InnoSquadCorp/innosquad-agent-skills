@@ -94,20 +94,31 @@ class DistributionChecks(unittest.TestCase):
     def test_snapshot_control(self):
         self.assertEqual(bundle.validate(self.root)["skills"], 6)
 
-    def test_released_router_source_keeps_its_upstream_baseline_and_provenance(self):
+    def test_merged_router_source_keeps_its_upstream_baseline_and_previous_release(self):
         lock = json.loads((self.root / "sources.lock.json").read_text())["skills"]["innorouter"]
         support = json.loads((self.root / "skills/innorouter/references/support.json").read_text())
-        self.assertEqual(lock["source_status"], "released")
-        self.assertEqual(lock["source_release"]["revision"], lock["revision"])
-        self.assertEqual(lock["source_release"]["tag"], "7.0.1")
+        self.assertEqual(lock["source_status"], "merged")
+        self.assertNotIn("source_release", lock)
+        self.assertEqual(lock["pull_request"], "https://github.com/InnoSquadCorp/InnoRouter/pull/105")
         self.assertEqual(lock["library"]["version"], support["version"])
-        self.assertEqual(support["version"], "7.0.0")
+        self.assertEqual(support["version"], "7.1.0")
         self.assertEqual(support["swift_syntax_requirement"], ">=603.0.2 <605.0.0")
-        self.assertEqual(lock["previous_source"]["source_status"], "merged")
+        previous = lock["previous_source"]
+        self.assertEqual(previous["source_status"], "released")
+        self.assertEqual(previous["source_release"]["tag"], "7.0.1")
+        self.assertEqual(previous["source_release"]["revision"], previous["revision"])
 
     def test_released_source_provenance_must_match_the_source_pin(self):
         path = self.root / "sources.lock.json"
         original = json.loads(path.read_text())
+        # No bundled source is released at the moment. Give Router's pin its
+        # recorded 7.0.1 provenance with the pin's own revision: the validator
+        # checks only that the pin and its provenance agree.
+        pin = original["skills"]["innorouter"]
+        pin["source_status"] = "released"
+        pin["source_release"] = dict(pin["previous_source"]["source_release"], revision=pin["revision"])
+        path.write_text(json.dumps(original))
+        self.assertEqual(bundle.validate(self.root)["skills"], 6)
         for mutation in ("missing", "type", "revision", "url"):
             with self.subTest(mutation=mutation):
                 data = json.loads(json.dumps(original))

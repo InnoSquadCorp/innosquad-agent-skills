@@ -14,7 +14,6 @@ import subprocess
 import sys
 
 from validate_bundle import require, validate
-import router_release_case
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +58,7 @@ def check_toolchain(host, developer_dir, versions):
     require(re.match(r"27(?:\.|$)", versions["sdk"]), "Consumer CI requires the macOS 27 SDK")
 
 
-def check_consumer_evidence(evidence, expected, skill, case="baseline"):
+def check_consumer_evidence(evidence, expected, skill):
     require(evidence["status"] == "passed", "Library consumer did not pass")
     require(set(evidence["dependencies"]) == set(expected), "Consumer dependency inventory changed")
     for identity, baseline in expected.items():
@@ -74,10 +73,6 @@ def check_consumer_evidence(evidence, expected, skill, case="baseline"):
     if skill == "innonetwork-protobuf":
         require(evidence.get("release_identity") == PROTOBUF_RELEASE,
                 "Protobuf release identity was not verified")
-    if case == router_release_case.CASE:
-        identity = evidence.get("release_identity", {})
-        require(all(identity.get(key) == router_release_case.RELEASE[key] for key in ("tag", "revision")),
-                "Isolated Router release identity was not verified")
 
 
 def collect_artifacts(scratch, artifacts):
@@ -133,20 +128,11 @@ def run_consumer(root, skill, scratch, case="baseline"):
         validate(root, require_merged=True)
         lock = json.loads((root / "sources.lock.json").read_text())
         require(skill in lock["skills"], "Unknown skill")
-        require(case == "baseline" or (case == router_release_case.CASE and skill == "innorouter"),
-                "Unsupported consumer case")
+        require(case == "baseline", "Unsupported consumer case")
         report["source_pin"] = lock["skills"][skill]
-        source_skill = skill_path = root / "skills" / skill
+        skill_path = root / "skills" / skill
         support_path = skill_path / "references/support.json"
         shutil.copy2(support_path, artifacts / "original-support.json")
-        provenance = None
-        if case == router_release_case.CASE:
-            require(report["source_pin"]["revision"] == router_release_case.RELEASE["revision"],
-                    "Isolated Router source pin differs from reviewed release")
-            skill_path = scratch / "qualified-skill"
-            provenance = router_release_case.prepare(source_skill, skill_path, artifacts)
-            report["input_provenance"] = provenance
-            support_path = skill_path / "references/support.json"
         shutil.copy2(support_path, artifacts / "support.json")
         shutil.copy2(root / "sources.lock.json", artifacts / "sources.lock.json")
         expected = expected_dependencies(json.loads(support_path.read_text()), skill)
@@ -159,14 +145,6 @@ def run_consumer(root, skill, scratch, case="baseline"):
                            ("sdk", ["xcrun", "--sdk", "macosx", "--show-sdk-version"])]:
             versions[name] = command(name, argv, timeout=60)
         check_toolchain(sys.platform, os.environ.get("DEVELOPER_DIR"), versions)
-        if provenance:
-            release = router_release_case.RELEASE
-            tag_ref = "refs/tags/" + release["tag"]
-            def release_tag(label):
-                return router_release_case.check_tag(command(label, [
-                    "git", "ls-remote", release["repository"], tag_ref, tag_ref + "^{}"], 60))
-            release_refs = release_tag("router-release-tag-before")
-            report["release_identity"] = {**release, "refs": release_refs}
         output = command("consumer", consumer_command(root, skill, swiftpm, skill_path))
         result = json.loads(output)
         require(result["status"] == "passed", "Library consumer reported failure")
@@ -174,7 +152,7 @@ def run_consumer(root, skill, scratch, case="baseline"):
         require(evidence_path.is_relative_to(swiftpm / "skill-runs"),
                 "Consumer evidence escaped the scratch directory")
         evidence = json.loads(evidence_path.read_text())
-        check_consumer_evidence(evidence, expected, skill, case)
+        check_consumer_evidence(evidence, expected, skill)
         package = evidence_path.parent / "consumer"
         # swift test already compiles; also keep an explicit build result.
         command("swift-build", ["swift", "build", "--package-path", package,
@@ -206,10 +184,6 @@ def run_consumer(root, skill, scratch, case="baseline"):
         require(summaries and sum(int(n) for n, _ in summaries) > 0, "No passing Swift tests recorded")
         report.update(status="passed", dependencies=evidence["dependencies"],
                       tests=sum(int(n) for n, _ in summaries))
-        if provenance:
-            require(release_tag("router-release-tag-after") == release_refs,
-                    "Router release tag changed during isolated validation")
-            router_release_case.check_unchanged(source_skill, skill_path, provenance)
         validate(root, require_merged=True)
     except (OSError, ValueError, KeyError, TypeError) as error:
         report.update(status="failed", error=str(error))
@@ -223,7 +197,7 @@ def run_consumer(root, skill, scratch, case="baseline"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skill", required=True)
-    parser.add_argument("--case", choices=["baseline", router_release_case.CASE], default="baseline")
+    parser.add_argument("--case", choices=["baseline"], default="baseline")
     parser.add_argument("--scratch-path", type=Path, required=True)
     args = parser.parse_args()
     try:

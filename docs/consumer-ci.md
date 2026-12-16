@@ -1,14 +1,14 @@
 # Exact Swift consumer CI
 
-The bundle workflow runs all six library-owned consumer validators plus a
-central-owned isolated Router 7.0.1 case on pull
+The bundle workflow runs all six library-owned consumer validators on pull
 requests, main pushes and version tags. Branch pushes retain the existing bundle
-check without duplicating the seven PR consumer jobs. These checks resolve remote
+check without duplicating the six PR consumer jobs. These checks resolve remote
 dependencies, compile and test the isolated fixtures, then run an explicit
 strict-concurrency build. They do not evaluate an AI host or publish a package.
 
 For v1.0.0, [PR, merged-main and tag CI](release-verification-1.0.0.json) each
-passed all seven cases and 83 Swift tests. The separate publication record
+passed all seven cases of that release (including the since-retired Router
+7.0.1 case) and 83 Swift tests. The separate publication record
 preserves exact dependency evidence, package checksums and public delivery checks.
 
 ## Runner and prerequisites
@@ -36,8 +36,7 @@ artifacts; `fail-fast: false` lets the other consumers finish.
 | --- | --- | --- |
 | InnoDI | 7.0.0 | `4783eee7f674f99a337768c107b7a5f640810c2a` |
 | InnoFlow | 6.0.2 | `1176de1e4783b638c03a9334f43cc49378957148` |
-| InnoRouter | 7.0.0 | `33b0da7639105cfa8e6f5acffa3badb91b5e0254` |
-| InnoRouter, central isolated case | 7.0.1 | `482587bcac8347857fd521ff38f169c010f48b83` |
+| InnoRouter | 7.1.0 | `27f39be5502b7db49da5db1ff147f4f2202ef98b` |
 | InnoNetwork | 6.1.0 | `79ff9f535a0a15ad8b52ce49cb5a4b1ea1dfec16` |
 | InnoNetwork-Protobuf | Reissued 6.1.1 | `ba6ab8d6112d51efa69d92ac6739464bfc775aed` |
 | InnoNetwork-Stream | 6.1.1 | `2af03b24cfc8f11442a3b9ba2fd8adcfe58d8116` |
@@ -55,29 +54,16 @@ above. Its validator checks the remote tag before and after testing and changes
 only the isolated copy's adapter seed. All historical baseline fixtures remain
 unchanged.
 
-## Isolated Router 7.0.1 case
+## Retired Router 7.0.1 case
 
-The Router skill source is the released 7.0.1 commit and exact tree
-`645baccc66df3d8e7989787e875f7063939b6444`. Its upstream-owned support record,
-manifest and lock still name the 7.0.0 baseline. The original six cases continue
-to run with those historical inputs.
-
-`--skill innorouter --case router-7.0.1` copies the entire skill to a separate
-external directory. Only the temporary support record, `Package.swift` and
-`Package.resolved` are adjusted to exact 7.0.1. Sources, Tests, instructions and
-the original validator retain identical bytes and executable modes. Original and
-adjusted input files and complete hash inventories are retained in the artifact.
-The original validator performs its normal graph/checkout/test checks against
-the temporary exact-release inputs. The central wrapper independently verifies
-the reviewed lightweight tag before and after execution, checks an explicit
-build, and rejects any change to the copied or original skill. This does not
-rewrite the upstream baseline or promote historical evidence to a new run.
-
-```bash
-DEVELOPER_DIR=/Applications/Xcode_27.0.app/Contents/Developer \
-python3 -B scripts/validate_consumer_ci.py --skill innorouter \
-  --case router-7.0.1 --scratch-path /tmp/router-7.0.1-ci-fresh
-```
+Bundle 1.0.0 shipped Router's released 7.0.1 skill source, whose upstream
+fixture still named the 7.0.0 baseline. A central-owned case therefore adjusted
+only temporary inputs to verify exact 7.0.1. The
+[7.1.x refresh](router-7.1.x-refresh-2026-12-16.md) bundles merged source whose own fixture
+pins published 7.1.0, so the baseline job now covers the supported line
+directly. The `router-7.0.1` case, `scripts/router_release_case.py` and its
+tests were removed. The [7.0.1 refresh](router-7.0.1-refresh-2026-10-16.md) and
+the v1.0.0 evidence remain the historical record.
 
 ## Evidence and limits
 

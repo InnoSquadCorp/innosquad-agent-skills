@@ -88,8 +88,8 @@ library-owned fixture on the explicit Xcode 27.0 / Swift 6.4 / macOS 27 runner.
 Each consumer uses a fresh external scratch directory and preserves toolchain,
 exact dependency identities and failure artifacts. Missing prerequisites fail;
 Python mock tests and bundle checks do not stand in for these Swift results.
-Router's upstream fixture retains exact 7.0.0; the central `router-7.0.1` case
-separately verifies published 7.0.1 with isolated inputs and tag checks.
+Router's upstream fixture pins published 7.1.0 exactly; the central
+`router-7.0.1` case was retired with the [7.1.x refresh](router-7.1.x-refresh-2026-12-16.md).
 Protobuf's reviewed reissued release uses
 the existing release mode:
 
@@ -126,7 +126,8 @@ See the [1.0.0 release record](release-1.0.0.md),
 All six canonical correction PRs are
 merged, as recorded in the [source status snapshot](release-status-1.0.0.json)
 and current `sources.lock.json`. Router's skill source has subsequently advanced
-to the immutable published 7.0.1 commit, with its 7.0.0 baseline preserved.
+to the immutable published 7.0.1 commit, with its 7.0.0 baseline preserved, and
+later to merged 7.1.x source ([refresh report](router-7.1.x-refresh-2026-12-16.md)).
 The exact source pins agree. PR #1 merged at `0c59bbd`; PR, merged-main and
 tag CI each passed seven consumers and 83 Swift tests. The initial release was
 published privately, then made public after inspecting the complete reachable
